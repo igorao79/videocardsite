@@ -1,36 +1,199 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GPU Comparison - Сравнение видеокарт
 
-## Getting Started
+Профессиональный фронтенд для сравнения видеокарт на базе Next.js 16, React 19 и Tailwind CSS 4.
 
-First, run the development server:
+## 🚀 Функциональность
 
-```bash
+- ✅ **Каталог видеокарт** - просмотр всех доступных GPU с подробными характеристиками
+- ✅ **Фильтрация** - поиск по названию, бренду, серии, цене и объему памяти
+- ✅ **Два режима отображения** - карточки и таблица
+- ✅ **Сравнение GPU** - детальное сравнение характеристик нескольких видеокарт
+- ✅ **Адаптивный дизайн** - Mobile-First подход, работает на всех устройствах
+- ✅ **Темная тема** - автоматическое переключение по системным настройкам
+- ✅ **Оптимизация производительности** - debounce для поиска, throttle для скролла
+- ✅ **SEO оптимизация** - метаданные и семантическая разметка
+
+## 📋 Требования
+
+- Node.js 18+ 
+- npm или yarn
+- Запущенный API сервер на порту 3000
+
+## 🔧 Установка
+
+1. **Установите зависимости:**
+
+\`\`\`bash
+npm install
+\`\`\`
+
+2. **Создайте файл `.env.local` в корне проекта:**
+
+\`\`\`env
+NEXT_PUBLIC_API_URL=http://localhost:3000
+\`\`\`
+
+3. **Убедитесь, что ваш API сервер запущен:**
+
+\`\`\`bash
+# В директории с вашим API сервером
+node app.js
+\`\`\`
+
+API должен быть доступен по адресу `http://localhost:3000` и предоставлять следующие эндпоинты:
+- `GET /api/gpus` - получить список видеокарт
+- `GET /api/gpus/:id` - получить информацию о конкретной видеокарте
+- `POST /api/gpus/compare` - сравнить видеокарты
+- `GET /api/gpus/brands/list` - список брендов
+- `GET /api/gpus/series/list` - список серий
+
+## 🚀 Запуск
+
+### Режим разработки
+
+\`\`\`bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте [http://localhost:3001](http://localhost:3001) в браузере.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production сборка
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+\`\`\`bash
+npm run build
+npm start
+\`\`\`
 
-## Learn More
+## 📁 Структура проекта
 
-To learn more about Next.js, take a look at the following resources:
+\`\`\`
+videocardsite/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── layout.tsx         # Корневой layout
+│   │   ├── page.tsx           # Главная страница (список GPU)
+│   │   ├── compare/           
+│   │   │   └── page.tsx       # Страница сравнения
+│   │   └── globals.css        # Глобальные стили
+│   │
+│   ├── components/            # React компоненты
+│   │   ├── GPUCard.tsx       # Карточка видеокарты
+│   │   ├── GPUTable.tsx      # Таблица видеокарт
+│   │   ├── GPUFilters.tsx    # Фильтры поиска
+│   │   └── GPUComparisonTable.tsx  # Таблица сравнения
+│   │
+│   ├── lib/                   # Утилиты
+│   │   ├── api.ts            # API клиент
+│   │   └── utils.ts          # Вспомогательные функции
+│   │
+│   └── types/                 # TypeScript типы
+│       └── gpu.ts            # Типы для GPU данных
+│
+├── public/                    # Статические файлы
+├── .env.local                # Конфигурация (создать вручную)
+├── next.config.ts            # Next.js конфигурация
+├── tailwind.config.ts        # Tailwind CSS конфигурация
+├── tsconfig.json             # TypeScript конфигурация
+└── package.json              # Зависимости проекта
+\`\`\`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Технологии
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Next.js 16** - React фреймворк с App Router
+- **React 19** - UI библиотека
+- **TypeScript 5** - Типизация
+- **Tailwind CSS 4** - Utility-first CSS фреймворк
+- **ESLint** - Линтер для качества кода
 
-## Deploy on Vercel
+## 🔥 Особенности реализации
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Mobile-First дизайн
+- Адаптивная сетка с breakpoints: 320px, 768px, 1024px, 1440px
+- Flexbox и CSS Grid для layout
+- Оптимизированная типографика и отступы для мобильных
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Оптимизация производительности
+- Debounce для поиска (500ms задержка)
+- Throttle для скролл-событий
+- Lazy loading компонентов
+- Оптимизированные изображения через next/image
+
+### Конверсионная оптимизация
+- Яркие CTA кнопки на всех этапах воронки
+- Социальные доказательства (количество GPU, детальные характеристики)
+- Понятные инструкции и подсказки
+- Минимизация трения в процессе сравнения
+
+### SEO оптимизация
+- Семантические HTML5 теги
+- Оптимизированные метаданные
+- Структурированная разметка
+- Быстрая загрузка страниц
+
+## 🎯 Основные страницы
+
+### Главная страница (/)
+- Hero секция с призывом к действию
+- Фильтры по брендам, сериям, цене, памяти
+- Поиск по названию с debounce
+- Два режима отображения: карточки и таблица
+- Выбор GPU для сравнения
+- Footer с дополнительной информацией
+
+### Страница сравнения (/compare)
+- Summary cards выбранных GPU
+- Детальная таблица сравнения всех характеристик
+- Insights и рекомендации по выбору
+- Возможность удаления GPU из сравнения
+
+## 📊 API Integration
+
+Проект интегрирован с вашим Express API. Убедитесь, что API возвращает данные в следующем формате:
+
+\`\`\`typescript
+interface GPU {
+  id: string;
+  name: string;
+  brand: string;
+  series?: string;
+  architecture?: string;
+  memory?: {
+    size: number;      // в GB
+    type: string;      // например, "GDDR6X"
+    bandwidth?: number; // в GB/s
+    bus?: number;      // в битах
+  };
+  cudaCores?: number;
+  tensorCores?: number;
+  rtCores?: number;
+  baseClock?: number;  // в MHz
+  boostClock?: number; // в MHz
+  tdp?: number;        // в Вт
+  price?: number;      // в рублях
+  msrp?: number;       // в рублях
+  // ... другие поля
+}
+\`\`\`
+
+## 🐛 Troubleshooting
+
+### API не отвечает
+Убедитесь, что:
+1. API сервер запущен на порту 3000
+2. В `.env.local` указан правильный URL
+3. CORS настроен на API сервере
+
+### Ошибки при сборке
+\`\`\`bash
+# Очистите кэш и пересоберите
+rm -rf .next
+npm run build
+\`\`\`
+
+## 📝 Лицензия
+
+MIT
+
+## 👨‍💻 Автор
+
+Создано для профессионального сравнения видеокарт.
